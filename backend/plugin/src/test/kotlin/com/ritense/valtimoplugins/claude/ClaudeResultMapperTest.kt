@@ -16,10 +16,10 @@
 
 package com.ritense.valtimoplugins.claude
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.valtimoplugins.claude.domain.ClaudeResultMapping
 import com.ritense.valtimoplugins.claude.service.ClaudeResultMapper
 import org.junit.jupiter.api.Test
+import tools.jackson.databind.ObjectMapper
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull

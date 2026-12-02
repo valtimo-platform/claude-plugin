@@ -16,11 +16,13 @@
 
 package com.ritense.valtimoplugins.claude.service
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.ObjectMapper
+import com.ritense.valtimo.contract.json.LegacyJsonNodes
+import com.ritense.valtimo.contract.json.asTextLenient
 import com.ritense.valueresolver.ValueResolverService
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.operaton.bpm.engine.delegate.DelegateExecution
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.ObjectMapper
 
 /**
  * Fills `{{prefix:key}}` placeholders in a prompt with Valtimo value-resolver values,
@@ -91,13 +93,16 @@ open class ClaudePromptTemplateResolver(
             .toSet()
 
     /** Renders a resolved value as prompt text; objects and arrays go in as JSON. */
-    private fun format(value: Any): String =
-        when {
+    private fun format(resolved: Any): String {
+        // Process variables hold Jackson 2 nodes
+        val value = LegacyJsonNodes.toJackson3(resolved)
+        return when {
             value is String -> value
             value is Number || value is Boolean -> value.toString()
-            value is JsonNode && value.isValueNode -> value.asText()
+            value is JsonNode && value.isValueNode -> value.asTextLenient()
             else -> objectMapper.writeValueAsString(value)
         }
+    }
 
     companion object {
         private val logger = KotlinLogging.logger {}
