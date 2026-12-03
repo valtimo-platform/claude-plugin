@@ -25,7 +25,7 @@ All commands below should be run from the **project root** directory.
 ### Prerequisites
 
 - Java 21
-- Node 20
+- Node 22
 - [Docker (Desktop)](https://www.docker.com/products/docker-desktop/)
 - An Anthropic API key
 

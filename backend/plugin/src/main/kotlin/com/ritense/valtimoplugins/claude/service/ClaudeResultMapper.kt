@@ -16,10 +16,12 @@
 
 package com.ritense.valtimoplugins.claude.service
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.ObjectMapper
+import com.ritense.valtimo.contract.json.asBooleanLenient
+import com.ritense.valtimo.contract.json.asTextLenient
 import com.ritense.valtimoplugins.claude.domain.ClaudeResultMapping
 import io.github.oshai.kotlinlogging.KotlinLogging
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.ObjectMapper
 
 /**
  * Picks values out of a JSON answer and keys them by the value-resolver expression they
@@ -91,7 +93,7 @@ open class ClaudeResultMapper(
                 trimmed
             }
         return try {
-            objectMapper.readTree(body)?.takeIf { it.isContainerNode }
+            objectMapper.readTree(body)?.takeIf { it.isContainer }
         } catch (e: Exception) {
             logger.debug(e) { "The answer is not JSON" }
             null
@@ -108,9 +110,9 @@ open class ClaudeResultMapper(
      */
     private fun valueOf(node: JsonNode): Any =
         when {
-            node.isTextual -> node.asText()
+            node.isString -> node.asTextLenient()
             node.isNumber -> node.numberValue()
-            node.isBoolean -> node.asBoolean()
+            node.isBoolean -> node.asBooleanLenient()
             else -> objectMapper.writeValueAsString(node)
         }
 
