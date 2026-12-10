@@ -16,8 +16,6 @@
 
 package com.ritense.valtimoplugins.claude
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.valtimoplugins.claude.client.ClaudeClient
 import com.ritense.valtimoplugins.claude.client.ClaudeClientProvider
 import com.ritense.valtimoplugins.claude.domain.ClaudeConnection
@@ -33,6 +31,8 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.ObjectMapper
 import java.nio.charset.StandardCharsets.UTF_8
 import java.util.Base64
 import kotlin.test.assertEquals

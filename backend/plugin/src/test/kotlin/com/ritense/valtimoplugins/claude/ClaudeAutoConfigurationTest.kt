@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.claude
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.plugin.service.PluginService
 import com.ritense.resource.service.TemporaryResourceStorageService
 import com.ritense.valtimoplugins.claude.autoconfiguration.ClaudeAutoConfiguration
@@ -39,6 +38,7 @@ import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.core.convert.ConversionService
 import org.springframework.util.unit.DataSize
+import tools.jackson.databind.ObjectMapper
 import java.util.function.Supplier
 
 internal class ClaudeAutoConfigurationTest : BaseTest() {

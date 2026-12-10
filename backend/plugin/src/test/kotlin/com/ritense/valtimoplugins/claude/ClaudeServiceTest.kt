@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.claude
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.valtimoplugins.claude.client.ClaudeClient
 import com.ritense.valtimoplugins.claude.domain.ClaudeAnswer
 import com.ritense.valtimoplugins.claude.domain.ClaudeConnection
@@ -42,6 +41,7 @@ import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 import org.operaton.bpm.engine.delegate.DelegateExecution
+import tools.jackson.databind.ObjectMapper
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
