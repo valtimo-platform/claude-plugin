@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.claude.autoconfiguration
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.plugin.service.PluginService
 import com.ritense.resource.service.TemporaryResourceStorageService
 import com.ritense.valtimoplugins.claude.client.ClaudeClient
@@ -32,6 +31,7 @@ import org.springframework.boot.autoconfigure.AutoConfiguration
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
 import org.springframework.context.annotation.Bean
 import org.springframework.util.unit.DataSize
+import tools.jackson.databind.ObjectMapper
 
 /**
  * Every bean here is named after the plugin, and deliberately so. A bean name is the method

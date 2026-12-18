@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.claude
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.valtimoplugins.claude.service.ClaudePromptTemplateResolver
 import com.ritense.valueresolver.ValueResolverService
 import org.junit.jupiter.api.BeforeEach
@@ -27,6 +26,7 @@ import org.mockito.kotlin.eq
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
 import org.operaton.bpm.engine.delegate.DelegateExecution
+import tools.jackson.databind.ObjectMapper
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue

@@ -5,7 +5,7 @@ Developing on this repository.
 ## Prerequisites
 
 - Java 21
-- Node 20
+- Node 22
 - [Docker (Desktop)](https://www.docker.com/products/docker-desktop/), for the test database
 
 ## Layout
